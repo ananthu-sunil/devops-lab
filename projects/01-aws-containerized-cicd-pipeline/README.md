@@ -21,6 +21,8 @@ Build an automated CI/CD pipeline that:
 
 ## Architecture
 
+![GitHub Actions](images/project-architecture.png)
+
 ```text
 Feature Branch
       │
