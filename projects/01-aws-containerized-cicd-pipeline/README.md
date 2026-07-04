@@ -178,7 +178,7 @@ Compared to the initial implementation, the deployment pipeline was enhanced by:
 ## Source Code
 The complete source code for this project is available here:
 
-> https://github.com/asunildev/docker-lab
+> https://github.com/ananthu-sunil/aws-containerized-cicd-pipeline
 
 ---
 
