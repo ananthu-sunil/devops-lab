@@ -24,44 +24,44 @@ Build an automated CI/CD pipeline that:
 ![GitHub Actions](images/project-architecture.png)
 
 ```text
-Feature Branch
-      │
-      ▼
-GitHub Actions (CI)
-      │
-      ▼
-Build Test Image
-      │
-      ▼
-Run Tests
-      │
-      ▼
-Pull Request
-      │
-      ▼
-Merge to main
-      │
-      ▼
-GitHub Actions (CD)
-      │
-      ▼
-Build Production Docker Image
-      │
-      ▼
-Push Image to Amazon ECR
-      │
-      ▼
-Generate Dockerrun.aws.json
-      │
-      ▼
-Deploy to Elastic Beanstalk
-      │
-      ▼
-EC2 pulls image from ECR
-      │
-      ▼
-Application Running
+                                 Source Code
+                                      │
+                   ┌──────────────────┴──────────────────┐
+                   ▼                                     ▼
+          GitHub Repository                    GitLab Repository
+                   │                                     │
+                   ▼                                     ▼
+       GitHub Actions (CI/CD)                 GitLab CI/CD
+                   │                                     │
+                   ▼                                     ▼
+        Build Test Docker Image             Build Test Docker Image
+                   │                                     │
+                   ▼                                     ▼
+          Run Automated Tests              Run Automated Tests
+                   │                                     │
+                   ▼                                     ▼
+      Build Production Docker Image    Build Production Docker Image
+                   │                                     │
+                   ▼                                     ▼
+          Push Image to Amazon ECR      Push Image to Amazon ECR
+                   │                                     │
+                   └──────────────────┬──────────────────┘
+                                      ▼
+                      Generate Dockerrun.aws.json
+                                      │
+                                      ▼
+                     Deploy to AWS Elastic Beanstalk
+                                      │
+                                      ▼
+                     EC2 Pulls Image from Amazon ECR
+                                      │
+                                      ▼
+                           Nginx Serves React App
+                                      │
+                                      ▼
+                             Application Running
 ```
+
 ---
 
 ## Screenshots
@@ -69,6 +69,10 @@ Application Running
 ### GitHub Actions Pipeline
 
 ![GitHub Actions](images/github-actions.png)
+
+### GitHub CI/CD Pipeline
+
+![GitHub Actions](images/gitlab-ci.png)
 
 ### Amazon ECR Repository
 
@@ -154,6 +158,7 @@ Compared to the initial implementation, the deployment pipeline was enhanced by:
 
 * CI/CD Pipeline Design
 * GitHub Actions
+* Gitlab CI/CD
 * Docker
 * Docker Multi-stage Builds
 * Amazon ECR
@@ -176,9 +181,11 @@ Compared to the initial implementation, the deployment pipeline was enhanced by:
 ---
 
 ## Source Code
-The complete source code for this project is available here:
 
-> https://github.com/ananthu-sunil/aws-containerized-cicd-pipeline
+This project is available on both GitHub and GitLab:
+
+- **GitHub:** https://github.com/ananthu-sunil/aws-containerized-cicd-pipeline
+- **GitLab:** https://gitlab.com/ananthu-cloud-devops/aws-containerized-cicd-pipeline
 
 ---
 
